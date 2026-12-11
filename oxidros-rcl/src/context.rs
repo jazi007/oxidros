@@ -83,7 +83,6 @@ impl Context {
             )?;
 
             guard.rcl_logging_configure(&context.global_arguments, &crate::get_allocator())?;
-            guard.rcl_logging_fini()?;
         }
 
         let context = Arc::new(Context { context });
@@ -202,6 +201,8 @@ impl Drop for Context {
         {
             let guard = rcl::MT_UNSAFE_FN.lock();
             guard.rcl_context_fini(&mut self.context).unwrap();
+
+            guard.rcl_logging_fini().unwrap();
         }
     }
 }
